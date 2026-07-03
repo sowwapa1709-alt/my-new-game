@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบสมาชิก</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div id="loginView" class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">เข้าสู่ระบบ</h2>
+    <form onsubmit="handleLogin(event)">
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="loginEmail">อีเมล</label>
+        <input class="shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500" id="loginEmail" type="email" required placeholder="example@mail.com">
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="loginPassword">รหัสผ่าน</label>
+        <input class="shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500" id="loginPassword" type="password" required placeholder="••••••••">
+      </div>
+      <button type="submit" id="loginBtn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded focus:outline-none transition duration-200">เข้าสู่ระบบ</button>
+    </form>
+    <div class="mt-6 text-center border-t border-gray-200 pt-4">
+      <p class="text-sm text-gray-600">ยังไม่มีบัญชีผู้ใช้งาน?</p>
+      <button onclick="switchView('registerView')" class="mt-2 text-blue-500 hover:text-blue-700 font-medium text-sm focus:outline-none">สมัครสมาชิกที่นี่</button>
+    </div>
+  </div>
+
+  <div id="registerView" class="bg-white p-8 rounded-lg shadow-md w-full max-w-md hidden">
+    <h2 class="text-2xl font-bold mb-2 text-center text-gray-800">สร้างบัญชีใหม่</h2>
+    <p class="text-sm text-gray-500 text-center mb-6">ระบบจะส่งอีเมลยืนยันตัวตนให้คุณเพื่อเปิดใช้งานบัญชี</p>
+    <form onsubmit="handleRegister(event)">
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="regName">ชื่อ-นามสกุล</label>
+        <input class="shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500" id="regName" type="text" required placeholder="สมชาย ใจดี">
+      </div>
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="regEmail">อีเมลสำหรับยืนยัน</label>
+        <input class="shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500" id="regEmail" type="email" required placeholder="yourname@mail.com">
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="regPassword">กำหนดรหัสผ่าน</label>
+        <input class="shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500" id="regPassword" type="password" required placeholder="••••••••">
+      </div>
+      <button type="submit" id="regBtn" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded focus:outline-none transition duration-200">ลงทะเบียนและส่งอีเมลยืนยัน</button>
+    </form>
+    <div class="mt-6 text-center border-t border-gray-200 pt-4">
+      <button onclick="switchView('loginView')" class="text-gray-600 hover:text-blue-500 text-sm font-medium focus:outline-none">← กลับไปหน้าเข้าสู่ระบบ</button>
+    </div>
+  </div>
+
+  <div id="verifyView" class="bg-white p-8 rounded-lg shadow-md w-full max-w-md text-center hidden">
+    <div id="verifyIcon" class="text-6xl mb-4"></div>
+    <h2 id="verifyTitle" class="text-2xl font-bold mb-2 text-gray-800"></h2>
+    <p id="verifyMessage" class="text-gray-600 mb-6"></p>
+    <button onclick="switchView('loginView')" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded focus:outline-none transition duration-200">ไปที่หน้าเข้าสู่ระบบ</button>
+  </div>
+
+  <div id="successView" class="bg-white p-8 rounded-lg shadow-md w-full max-w-md text-center hidden">
+    <div class="text-green-500 text-6xl mb-4">✓</div>
+    <h2 class="text-2xl font-bold mb-2 text-gray-800">เข้าสู่ระบบสำเร็จ!</h2>
+    <p id="successMessage" class="text-gray-600 mb-6"></p>
+    
+    <a href="https://sowwapa1709-alt.github.io/count-number-game/" target="_blank" class="inline-block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded text-center transition duration-200 shadow-md">
+      คลิกที่นี่เพื่อเปิดหน้าเว็บเกม
+    </a>
+  </div>
+
+  <script>
+    // ฟังก์ชันสลับหน้าจอฝั่ง Client
+    function switchView(viewId) {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('registerView').classList.add('hidden');
+      document.getElementById('verifyView').classList.add('hidden');
+      document.getElementById('successView').classList.add('hidden'); // เพิ่มให้รองรับหน้าจอสำเร็จ
+      document.getElementById(viewId).classList.remove('hidden');
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginBtn');
+      
+      btn.disabled = true;
+      btn.innerText = 'กำลังตรวจสอบ...';
+
+      google.script.run
+        .withSuccessHandler(function(response) {
+          btn.disabled = false;
+          btn.innerText = 'เข้าสู่ระบบ';
+          
+          if (response.success) {
+            // แสดงชื่อผู้เล่นและสลับหน้าจอทันที (ตัวปุ่มมีลิงก์ฝังรอไว้แล้ว)
+            document.getElementById('successMessage').innerText = 'ยินดีต้อนรับคุณ ' + response.user.name + ' บัญชีของคุณพร้อมใช้งานแล้ว กรุณากดปุ่มด้านล่างเพื่อเข้าสู่เกมครับ';
+            switchView('successView');
+          } else {
+            alert(response.message);
+          }
+        })
+        .withFailureHandler(function(error) {
+          btn.disabled = false;
+          btn.innerText = 'เข้าสู่ระบบ';
+          alert("เกิดข้อผิดพลาดจาก Server: " + error.message);
+        })
+        .loginUser(email, password);
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      const btn = document.getElementById('regBtn');
+      
+      btn.disabled = true;
+      btn.innerText = 'กำลังส่งอีเมลยืนยัน...';
+
+      google.script.run.withSuccessHandler(function(response) {
+        btn.disabled = false;
+        btn.innerText = 'ลงทะเบียนและส่งอีเมลยืนยัน';
+        alert(response.message);
+        if (response.success) {
+          switchView('loginView');
+        }
+      }).registerUser({ name: name, email: email, password: password });
+    }
+
+    window.onload = function() {
+      const page = "<?= page ?>";
+      const token = "<?= token ?>";
+
+      if (page === 'verify' && token) {
+        switchView('verifyView');
+        document.getElementById('verifyTitle').innerText = "กำลังตรวจสอบโทเคน...";
+        document.getElementById('verifyMessage').innerText = "กรุณารอสักครู่ ระบบกำลังเปิดใช้งานบัญชีของคุณ";
+
+        google.script.run.withSuccessHandler(function(isSuccess) {
+          const iconDiv = document.getElementById('verifyIcon');
+          const titleH2 = document.getElementById('verifyTitle');
+          const msgP = document.getElementById('verifyMessage');
+
+          if (isSuccess) {
+            iconDiv.innerText = "✓";
+            iconDiv.className = "text-green-500 text-6xl mb-4";
+            titleH2.innerText = "ยืนยันตัวตนสำเร็จ!";
+            msgP.innerText = "บัญชีของคุณได้รับการเปิดใช้งานเรียบร้อยแล้ว สามารถกดเข้าสู่ระบบได้ทันที";
+          } else {
+            iconDiv.innerText = "✕";
+            iconDiv.className = "text-red-500 text-6xl mb-4";
+            titleH2.innerText = "เกิดข้อผิดพลาด";
+            msgP.innerText = "ลิงก์ยืนยันตัวตนไม่ถูกต้อง หรือหมดอายุแล้ว กรุณาสมัครใหม่อีกครั้ง";
+          }
+        }).verifyUserToken(token);
+      }
+    };
+  </script>
+</body>
+</html>
